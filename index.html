@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Sign In</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="screen">
+
+    <!-- Logo / brand lockup -->
+    <header class="brand">
+      <div class="brand__mark" aria-hidden="true">G</div>
+      <div class="brand__text">
+        <p class="brand__name">Goldman Sachs</p>
+        <p class="brand__tag">Member portal</p>
+        <span class="brand__rule"></span>
+      </div>
+    </header>
+
+    <!-- Heading -->
+    <section class="intro">
+      <h1>Sign in</h1>
+      <p>Access your account to view trips, manage tickets and update your travel details.</p>
+    </section>
+
+    <!-- Sign-in form. Validation and the credential check live in script.js -->
+    <form class="login-form" novalidate>
+
+      <div class="field">
+        <label for="acct">Account number</label>
+        <input id="acct" name="acct" type="text" inputmode="numeric" spellcheck="false"
+               placeholder="10-digit account number" autocomplete="username"
+               aria-describedby="acct-error">
+        <p class="field__error" id="acct-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="field__control">
+          <input id="pw" name="pw" type="password" placeholder="Enter your password"
+                 autocomplete="current-password" aria-describedby="pw-error">
+          <button type="button" class="pw-toggle" id="pw-toggle" aria-controls="pw"
+                  aria-pressed="false" aria-label="Show password">Show</button>
+        </div>
+        <p class="field__error" id="pw-error" role="alert"></p>
+      </div>
+
+      <div class="field-row">
+        <label class="remember">
+          <input type="checkbox" id="remember" name="remember">
+          Remember me
+        </label>
+        <button type="button" class="link" id="forgot-password">Forgot password?</button>
+      </div>
+
+      <p class="support-note" id="forgot-note" role="status" hidden>Please reach out to our support team to reset your password.</p>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn-primary">Sign in</button>
+
+      <div class="divider">
+        <span class="divider__line"></span>
+        <span class="divider__text">or</span>
+        <span class="divider__line"></span>
+      </div>
+
+      <p class="signup">New to Goldman Sachs? <button type="button" class="link" id="create-account">Create an account</button></p>
+
+      <p class="support-note" id="create-note" role="status" hidden>To open a new account, please reach out to our support team.</p>
+
+    </form>
+
+    <!-- Footer -->
+    <footer class="secure-footer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+      <span>256-bit encrypted connection</span>
+    </footer>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

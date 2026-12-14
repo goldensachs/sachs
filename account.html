@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Account Details</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Loaded before the page paints so the guard below runs without a flash of content. -->
+  <script src="data.js"></script>
+  <script>
+    if (!window.BrooksData || !window.BrooksData.session.isActive()) {
+      window.location.replace('index.html');
+    }
+  </script>
+</head>
+<body>
+
+  <main class="screen">
+
+    <header class="top-bar">
+      <a class="btn-back" href="dashboard.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        Back
+      </a>
+
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">G</div>
+        <div class="brand__text">
+          <p class="brand__name">Goldman Sachs</p>
+          <p class="brand__tag">Member portal</p>
+          <span class="brand__rule"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Account details</h1>
+      <p>Your account and contact information.</p>
+    </section>
+
+    <section class="account-card" aria-label="Account details">
+      <p class="account-card__label">Account holder</p>
+      <p class="account-card__holder" id="account-holder"></p>
+
+      <dl class="account-card__rows">
+        <div class="account-card__row">
+          <dt>Bank name</dt>
+          <dd id="account-bank"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account type</dt>
+          <dd id="account-type"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account number</dt>
+          <dd id="account-number"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account state</dt>
+          <dd><span class="status" id="account-state"></span></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Email</dt>
+          <dd id="detail-email"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Phone</dt>
+          <dd id="detail-phone"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Member since</dt>
+          <dd id="detail-member-since"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="secure-footer">
+      <span>All rights reserved.</span>
+    </footer>
+
+  </main>
+
+  <script src="account.js"></script>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

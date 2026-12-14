@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Deposit Funds</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Loaded before the page paints so the guard below runs without a flash of content. -->
+  <script src="data.js"></script>
+  <script>
+    if (!window.BrooksData || !window.BrooksData.session.isActive()) {
+      window.location.replace('index.html');
+    }
+  </script>
+</head>
+<body>
+
+  <main class="screen">
+
+    <header class="top-bar">
+      <a class="btn-back" href="dashboard.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        Back
+      </a>
+
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">G</div>
+        <div class="brand__text">
+          <p class="brand__name">Goldman Sachs</p>
+          <p class="brand__tag">Member portal</p>
+          <span class="brand__rule"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Deposit funds</h1>
+      <p>Choose how you would like to top up your balance.</p>
+    </section>
+
+    <section aria-labelledby="deposit-methods-heading">
+      <h2 class="section-label" id="deposit-methods-heading">Top-up method</h2>
+
+      <div class="topup-list">
+        <button type="button" class="topup-option" id="bitcoin-option">
+          <span class="topup-option__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 7.5h3.8a2.2 2.2 0 0 1 0 4.4H9.5zM9.5 11.9h4.2a2.3 2.3 0 0 1 0 4.6H9.5zM11 6.5v11"></path>
+            </svg>
+          </span>
+          <span class="topup-option__body">
+            <span class="topup-option__title">Bitcoin</span>
+            <span class="topup-option__note">Pay with BTC · credited after confirmation</span>
+          </span>
+          <svg class="topup-option__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="topup-option" id="card-option">
+          <span class="topup-option__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
+              <path d="M2.5 10h19"></path>
+            </svg>
+          </span>
+          <span class="topup-option__body">
+            <span class="topup-option__title">Card</span>
+            <span class="topup-option__note">Visa, Mastercard and Amex</span>
+          </span>
+          <svg class="topup-option__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span>All rights reserved.</span>
+    </footer>
+
+  </main>
+
+  <dialog class="amount-dialog amount-dialog--wide" id="bitcoin-dialog" aria-labelledby="bitcoin-dialog-title">
+    <div id="bitcoin-form-area">
+      <h2 id="bitcoin-dialog-title">Deposit via Bitcoin</h2>
+      <p class="amount-dialog__hint">Scan the code or copy the address, then enter the amount you are sending.</p>
+
+      <div class="qr-frame">
+        <img src="assets/bitcoin-qr.svg" alt="QR code for the Bitcoin deposit address" width="150" height="150">
+      </div>
+
+      <div class="field">
+        <label for="bitcoin-address">Bitcoin address</label>
+        <div class="copy-field">
+          <input id="bitcoin-address" type="text" readonly>
+          <button type="button" class="btn-copy" id="copy-address">Copy</button>
+        </div>
+      </div>
+
+      <form id="bitcoin-form">
+        <div class="field">
+          <label for="bitcoin-amount">Amount (USD)</label>
+          <input id="bitcoin-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00"
+                 autocomplete="off">
+        </div>
+
+        <p class="form-error" id="bitcoin-error" role="alert" hidden></p>
+
+        <div class="amount-dialog__actions">
+          <button type="button" class="btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn-primary">Continue</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="deposit-status" id="bitcoin-status" aria-live="polite" hidden>
+      <div class="deposit-status__loading" id="bitcoin-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Processing your deposit…</p>
+      </div>
+
+      <div class="deposit-status__done" id="bitcoin-done" hidden>
+        <h2>Transaction in process</h2>
+        <p>Your Bitcoin deposit is waiting for network confirmation. It will be credited to your account once confirmed.</p>
+        <button type="button" class="btn-primary" data-finish>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="amount-dialog amount-dialog--wide" id="card-dialog" aria-labelledby="card-dialog-title">
+    <div id="card-form-area">
+      <h2 id="card-dialog-title">Deposit via card</h2>
+      <p class="amount-dialog__hint">Enter your card details.</p>
+
+      <form id="card-form">
+        <div class="field">
+          <label for="card-amount">Amount (USD)</label>
+          <input id="card-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00"
+                 autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="card-name">Name on card</label>
+          <input id="card-name" type="text" autocomplete="cc-name" placeholder="Brook Bussing">
+        </div>
+
+        <div class="card-row">
+          <div class="field">
+            <label for="card-cvv">CVV</label>
+            <input id="card-cvv" type="text" inputmode="numeric" autocomplete="cc-csc"
+                   placeholder="123" maxlength="4">
+          </div>
+          <div class="field">
+            <label for="card-expiry">Expiry</label>
+            <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
+                   placeholder="MM/YY" maxlength="5">
+          </div>
+        </div>
+
+        <p class="form-error" id="card-error" role="alert" hidden></p>
+
+        <div class="amount-dialog__actions">
+          <button type="button" class="btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn-primary">Continue</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="deposit-status" id="card-status" aria-live="polite" hidden>
+      <div class="deposit-status__loading" id="card-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Processing your deposit…</p>
+      </div>
+
+      <div class="deposit-status__done" id="card-done" hidden>
+        <h2>Transaction in process</h2>
+        <p>Your card deposit is being processed. It will be credited to your account once the payment clears.</p>
+        <button type="button" class="btn-primary" data-finish>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="deposit.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

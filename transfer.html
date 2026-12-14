@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Transfer Funds</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Loaded before the page paints so the guard below runs without a flash of content. -->
+  <script src="data.js"></script>
+  <script>
+    if (!window.BrooksData || !window.BrooksData.session.isActive()) {
+      window.location.replace('index.html');
+    }
+  </script>
+</head>
+<body>
+
+  <main class="screen">
+
+    <header class="top-bar">
+      <a class="btn-back" href="dashboard.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        Back
+      </a>
+
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">G</div>
+        <div class="brand__text">
+          <p class="brand__name">Goldman Sachs</p>
+          <p class="brand__tag">Member portal</p>
+          <span class="brand__rule"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro" id="transfer-intro-block">
+      <h1 id="transfer-title">Transfer funds</h1>
+      <p id="transfer-intro">Move money out of your account.</p>
+    </section>
+
+    <p class="transfer-balance" id="transfer-balance">Available to transfer: <strong id="transfer-available"></strong></p>
+
+    <section id="transfer-methods" aria-labelledby="transfer-methods-heading">
+      <h2 class="section-label" id="transfer-methods-heading">Choose a method</h2>
+
+      <div class="method-list" id="method-list">
+        <button type="button" class="method" data-method="bank" aria-pressed="false">
+          <span class="method__body">
+            <span class="method__title">Direct bank transfer</span>
+            <span class="method__note">Send to your bank account</span>
+          </span>
+        </button>
+
+        <button type="button" class="method" data-method="electronic" aria-pressed="false">
+          <span class="method__body">
+            <span class="method__title">Electronic transfer</span>
+            <span class="method__note">Send to another Goldman Sachs account</span>
+          </span>
+        </button>
+
+        <button type="button" class="method" data-method="zelle" aria-pressed="false">
+          <img class="method__logo" src="assets/zelle.svg" alt="" width="26" height="26">
+          <span class="method__body">
+            <span class="method__title">Zelle</span>
+            <span class="method__note">Send using an email or phone</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <form class="transfer-form" id="transfer-form" hidden>
+      <h2 id="transfer-form-title"></h2>
+      <p class="form-hint" id="transfer-form-hint"></p>
+
+      <div class="field" id="bank-field">
+        <label for="bank-select">Bank</label>
+        <select id="bank-select">
+          <option value="">Select a bank</option>
+        </select>
+      </div>
+
+      <div class="field" id="bank-name-field" hidden>
+        <label for="bank-name">Bank name</label>
+        <input id="bank-name" type="text" readonly autocomplete="off">
+      </div>
+
+      <div class="field" id="bank-account-field" hidden>
+        <label for="bank-account">Account number</label>
+        <input id="bank-account" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+      <div class="field" id="bank-routing-field" hidden>
+        <label for="bank-routing">Routing number</label>
+        <input id="bank-routing" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+      <div class="field" id="recipient-field" hidden>
+        <label for="recipient">Recipient account number</label>
+        <input id="recipient" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+      <div class="field" id="zelle-field" hidden>
+        <label for="zelle-recipient">Recipient email or phone</label>
+        <input id="zelle-recipient" type="text" autocomplete="off" placeholder="name@example.com">
+      </div>
+
+      <div class="field">
+        <label for="transfer-amount">Amount (USD)</label>
+        <input id="transfer-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00"
+               autocomplete="off">
+      </div>
+
+      <p class="form-error" id="transfer-error" role="alert" hidden></p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="transfer-submit">Transfer</button>
+      </div>
+    </form>
+
+    <section class="result" id="transfer-result" aria-live="polite" hidden>
+      <div id="transfer-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Processing your transfer…</p>
+      </div>
+
+      <div class="result__failed" id="transfer-failed" hidden>
+        <h1 id="transfer-result-title" tabindex="-1">Transfer Unsuccessful</h1>
+        <p>Your transfer could not be completed. Rest assured, no funds have been deducted from your account.</p>
+        <p>Need assistance? Tap Live Chat to speak with a support agent for immediate assistance and troubleshooting.</p>
+        <a class="btn-primary" href="dashboard.html">Back to overview</a>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span>All rights reserved.</span>
+    </footer>
+
+  </main>
+
+  <script src="transfer.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

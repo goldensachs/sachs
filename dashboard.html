@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Account Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Loaded before the page paints so the guard below runs without a flash of content. -->
+  <script src="data.js"></script>
+  <script>
+    // Signed-out visitors are sent back to the sign-in screen immediately.
+    if (!window.BrooksData || !window.BrooksData.session.isActive()) {
+      window.location.replace('index.html');
+    }
+  </script>
+</head>
+<body>
+
+  <div class="menu-scrim" id="menu-scrim"></div>
+
+  <nav class="side-menu" id="side-menu" aria-label="Main menu" inert>
+    <div class="side-menu__head">
+      <p class="side-menu__title">Goldman Sachs</p>
+      <button type="button" class="side-menu__close" id="menu-close" aria-label="Close menu">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="side-menu__list">
+      <li><a class="side-menu__link side-menu__link--current" href="dashboard.html" aria-current="page">Overview</a></li>
+      <li><a class="side-menu__link" href="#transactions">Transactions</a></li>
+      <li><a class="side-menu__link" href="account.html">Account details</a></li>
+      <li>
+        <button type="button" class="side-menu__toggle" id="application-toggle"
+                aria-expanded="false" aria-controls="application-links">
+          Application
+          <svg class="side-menu__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="side-menu__sub" id="application-links" hidden>
+          <a class="side-menu__sub-link" href="loan.html">Apply for loan</a>
+        </div>
+      </li>
+    </ul>
+
+    <a class="side-menu__transfer" href="transfer.html">Transfer funds</a>
+
+    <button type="button" class="side-menu__signout" id="sign-out">Sign out</button>
+  </nav>
+
+  <main class="screen">
+
+    <header class="top-bar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false"
+              aria-controls="side-menu" aria-label="Open menu">
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">G</div>
+        <div class="brand__text">
+          <p class="brand__name">Goldman Sachs</p>
+          <p class="brand__tag">Member portal</p>
+          <span class="brand__rule"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Hello, <span id="user-first-name"></span></h1>
+      <p>Here’s your account at a glance.</p>
+    </section>
+
+    <section class="account-card" aria-label="Account summary">
+      <p class="account-card__label">Account holder</p>
+      <p class="account-card__holder" id="account-holder"></p>
+
+      <dl class="account-card__rows">
+        <div class="account-card__row">
+          <dt>Bank name</dt>
+          <dd id="account-bank"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account type</dt>
+          <dd id="account-type"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account number</dt>
+          <dd id="account-number"></dd>
+        </div>
+        <div class="account-card__row">
+          <dt>Account state</dt>
+          <dd><span class="status" id="account-state"></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="balance-card" aria-labelledby="balance-label">
+      <p class="balance-card__label" id="balance-label">Available balance</p>
+      <p class="balance-card__amount" id="balance-amount"></p>
+      <p class="balance-card__note">Ready to spend on trips and tickets</p>
+
+      <div class="balance-card__actions">
+        <a class="btn-balance btn-balance--deposit" href="deposit.html">Deposit</a>
+        <a class="btn-balance btn-balance--withdraw" href="transfer.html?type=withdraw">Withdraw</a>
+      </div>
+    </section>
+
+    <section class="transactions" id="transactions" aria-labelledby="transactions-heading">
+      <h2 id="transactions-heading" tabindex="-1">Recent transactions</h2>
+
+      <ul class="transaction-list" id="transaction-list"></ul>
+
+      <p class="transactions__note" id="transactions-note"></p>
+    </section>
+
+    <footer class="secure-footer">
+      <span>All rights reserved.</span>
+    </footer>
+
+  </main>
+
+  <script src="menu.js"></script>
+  <script src="dashboard.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

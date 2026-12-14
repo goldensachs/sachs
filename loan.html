@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldman Sachs – Apply for a Loan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Loaded before the page paints so the guard below runs without a flash of content. -->
+  <script src="data.js"></script>
+  <script>
+    if (!window.BrooksData || !window.BrooksData.session.isActive()) {
+      window.location.replace('index.html');
+    }
+  </script>
+</head>
+<body>
+
+  <main class="screen">
+
+    <header class="top-bar">
+      <a class="btn-back" href="dashboard.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        Back
+      </a>
+
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">G</div>
+        <div class="brand__text">
+          <p class="brand__name">Goldman Sachs</p>
+          <p class="brand__tag">Member portal</p>
+          <span class="brand__rule"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro" id="loan-intro">
+      <h1>Apply for loan</h1>
+      <p>Tell us about yourself and the loan you need.</p>
+    </section>
+
+    <form class="loan-form" id="loan-form" novalidate>
+      <div class="field">
+        <label for="loan-name">Full name</label>
+        <input id="loan-name" name="fullName" type="text" autocomplete="name"
+               aria-describedby="loan-name-error">
+        <p class="field__error" id="loan-name-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-type">Type of loan</label>
+        <select id="loan-type" name="loanType" aria-describedby="loan-type-error">
+          <option value="">Select a loan type</option>
+        </select>
+        <p class="field__error" id="loan-type-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-address">Residential address</label>
+        <input id="loan-address" name="address" type="text" autocomplete="street-address"
+               aria-describedby="loan-address-error">
+        <p class="field__error" id="loan-address-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-token">Registration token</label>
+        <input id="loan-token" name="token" type="text" autocomplete="off" spellcheck="false"
+               aria-describedby="loan-token-error">
+        <p class="field__error" id="loan-token-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-phone">Phone number</label>
+        <input id="loan-phone" name="phone" type="tel" autocomplete="tel"
+               aria-describedby="loan-phone-error">
+        <p class="field__error" id="loan-phone-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-income">Annual income</label>
+        <select id="loan-income" name="annualIncome" aria-describedby="loan-income-error">
+          <option value="">Select your income range</option>
+        </select>
+        <p class="field__error" id="loan-income-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-email">Email</label>
+        <input id="loan-email" name="email" type="email" autocomplete="email"
+               aria-describedby="loan-email-error">
+        <p class="field__error" id="loan-email-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-occupation">Occupation</label>
+        <input id="loan-occupation" name="occupation" type="text" autocomplete="organization-title"
+               aria-describedby="loan-occupation-error">
+        <p class="field__error" id="loan-occupation-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="loan-reason">Short note of loan reason</label>
+        <textarea id="loan-reason" name="reason" maxlength="300"
+                  placeholder="Tell us briefly why you need the loan"
+                  aria-describedby="loan-reason-error"></textarea>
+        <p class="field__error" id="loan-reason-error" role="alert"></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Submit application</button>
+      </div>
+    </form>
+
+    <section class="result" id="loan-result" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <h1 id="loan-result-title" tabindex="-1">Application in process</h1>
+      <p>Your loan application has been submitted and is being processed. If accepted, the loan will be disbursed to your account.</p>
+      <a class="btn-primary" id="loan-back" href="dashboard.html" hidden>Back to overview</a>
+    </section>
+
+    <footer class="secure-footer">
+      <span>All rights reserved.</span>
+    </footer>
+
+  </main>
+
+  <script src="loan.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ac52cadc1634a34ca121aa3/1k493d296';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

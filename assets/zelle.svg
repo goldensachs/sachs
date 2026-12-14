@@ -1,0 +1,7 @@
+<!-- Placeholder for the Zelle option in the withdraw dialog. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <rect width="96" height="96" rx="22" fill="#6D1ED4"/>
+  <text x="48" y="66" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">Z</text>
+  <!-- Strikethrough across the placeholder, top to bottom -->
+  <line x1="8" y1="8" x2="88" y2="88" stroke="#0B0B14" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+</svg>
