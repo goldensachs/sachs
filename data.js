@@ -30,7 +30,7 @@
   const user = {
     accountNumber: '3001731127',
     password: 'brooks2026', // demo only — never ship real passwords in front-end code
-    firstName: 'Samtest',
+    firstName: 'Brook',
     lastName: 'Bussing',
     email: 'brookbussing00@gmail.com',
     phone: '+1 (555) 014-8827',
